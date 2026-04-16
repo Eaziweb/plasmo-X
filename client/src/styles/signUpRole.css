@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* --- VARIABLES --- */
+:root {
+  --primary-red: #c0392b;
+  --primary-dark: #a93226;
+  --primary-light: #fee2e2;
+  
+  --bg-soft: #f8fafc;
+  --bg-card: #ffffff;
+  
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  
+  --border-color: #e2e8f0;
+  
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  --shadow-hover: 0 10px 15px -3px rgba(192, 57, 43, 0.15), 0 4px 6px -2px rgba(192, 57, 43, 0.05);
+}
+
+/* --- LAYOUT --- */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-soft);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  padding: 20px;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  animation: slideUpFade 0.4s ease-out forwards;
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- HEADER --- */
+.auth-header {
+  text-align: center;
+  padding: 40px 20px 30px;
+  /* background: linear-gradient(135deg, var(--primary-red), var(--primary-dark)); */
+  color: white;
+  position: relative;
+}
+
+/* Optional subtle background pattern for header */
+.auth-header::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.auth-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.auth-subtitle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.9;
+  margin: 8px 0 0;
+}
+
+/* --- CONTENT --- */
+.auth-content {
+  padding: 32px 40px 40px;
+}
+
+.form-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+/* --- ROLE GRID --- */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.role-card {
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  outline: none;
+}
+
+.role-card:hover, .role-card:focus-visible {
+  border-color: var(--primary-red);
+  background: #fffafa; /* Very faint red */
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.role-icon {
+  font-size: 2.2rem;
+  margin-bottom: 4px;
+  background: var(--bg-soft);
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+
+.role-card:hover .role-icon {
+  background: white;
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.role-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.role-description {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* --- FOOTER --- */
+.auth-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.auth-link {
+  color: var(--primary-red);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+  margin-left: 4px;
+}
+
+.auth-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 540px) {
+  .auth-content {
+    padding: 24px 20px;
+  }
+  
+  .role-grid {
+    grid-template-columns: 1fr; /* Stack into a single column on small phones */
+    gap: 12px;
+  }
+  
+  .role-card {
+    flex-direction: row; /* Horizontal layout for list style */
+    text-align: left;
+    padding: 16px;
+    align-items: flex-start;
+  }
+  
+  .role-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    margin-bottom: 0;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  
+  .role-label {
+    margin-bottom: 4px;
+  }
+}

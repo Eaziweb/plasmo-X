@@ -1,0 +1,168 @@
+:root {
+  --primary: #10b981; /* Emerald Green */
+  --primary-dark: #059669;
+  --secondary: #3b82f6; /* Blue */
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobile Container */
+.mobile-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--surface);
+  position: relative;
+  padding-bottom: 80px; /* Space for bottom nav */
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.user-header {
+  padding: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border-radius: 0 0 24px 24px;
+  margin-bottom: 20px;
+}
+
+.user-header h1 { margin: 0; font-size: 1.5rem; }
+.user-header p { margin: 5px 0 0; opacity: 0.9; }
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 16px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-box {
+  background: var(--bg);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+.stat-value { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+.stat-label { font-size: 0.85rem; color: var(--text-light); }
+
+/* Fact Box */
+.fact-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 16px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.fact-icon { font-size: 1.5rem; }
+
+/* Medication Items */
+.med-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.med-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.med-name { font-weight: 600; font-size: 1.1rem; }
+.med-status { font-size: 0.8rem; padding: 4px 8px; border-radius: 12px; }
+.status-active { background: #dbeafe; color: #1e40af; }
+
+.progress-bar-bg { background: #e5e7eb; height: 8px; border-radius: 4px; overflow: hidden; margin: 10px 0; }
+.progress-bar-fill { background: var(--primary); height: 100%; transition: width 0.3s ease; }
+
+.dose-list { margin-top: 12px; }
+.dose-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.dose-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.btn-take { background: var(--primary); color: white; }
+.btn-verify { background: var(--warning); color: white; }
+.btn-done { background: #d1fae5; color: #065f46; cursor: default; }
+
+/* Floating Action Button */
+.fab {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+  cursor: pointer;
+  border: none;
+  z-index: 10;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  z-index: 100;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.nav-item.active { color: var(--primary); }
+.nav-icon { font-size: 1.5rem; margin-bottom: 4px; }
+
+/* Admin Table */
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th, .admin-table td { text-align: left; padding: 12px; border-bottom: 1px solid #e5e7eb; }
+.admin-table th { background: #f9fafb; }

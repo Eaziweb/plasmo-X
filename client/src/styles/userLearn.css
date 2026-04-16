@@ -1,0 +1,185 @@
+/* --- USER LEARN CSS --- */
+
+.learn-page {
+  min-height: 100vh;
+  background: var(--bg-soft, #f8fafc);
+  padding-bottom: 60px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.learn-content-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.learn-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 20px 20px;
+}
+
+.back-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: var(--text-dark, #1e293b);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: var(--bg-soft, #f8fafc);
+  transform: translateY(-1px);
+}
+
+.back-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.learn-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-dark, #1e293b);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.learn-sub {
+  font-size: 0.95rem;
+  color: var(--text-light, #64748b);
+  margin: 0;
+}
+
+/* Filter */
+.learn-filter {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px 24px;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.learn-filter::-webkit-scrollbar { 
+  display: none; /* Chrome/Safari */
+}
+
+.learn-chip {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-radius: 100px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.learn-chip:hover {
+  border-color: var(--primary-red, #c0392b);
+  color: var(--primary-red, #c0392b);
+}
+
+.learn-chip.active {
+  background: var(--primary-red, #c0392b);
+  border-color: var(--primary-red, #c0392b);
+  color: white;
+  box-shadow: 0 4px 10px rgba(192, 57, 43, 0.2);
+}
+
+/* Facts Grid */
+.facts-grid {
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.fact-item {
+  background: white;
+  border-radius: var(--radius-md, 16px);
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-left: 5px solid var(--primary-red, #c0392b);
+  animation: slideIn 0.4s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+.fact-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Category Color Variations */
+.fact-item.cat-treatment { border-left-color: var(--accent-green, #27ae60); }
+.fact-item.cat-symptoms { border-left-color: #f59e0b; } /* Amber */
+.fact-item.cat-statistics { border-left-color: #3b82f6; } /* Blue */
+
+.fact-item-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #fee2e2; /* Light Red */
+  color: var(--primary-red, #c0392b);
+}
+
+.fact-item.cat-treatment .fact-item-icon-wrapper { background: #dcfce7; color: var(--accent-green, #27ae60); }
+.fact-item.cat-symptoms .fact-item-icon-wrapper { background: #fef3c7; color: #d97706; }
+.fact-item.cat-statistics .fact-item-icon-wrapper { background: #dbeafe; color: #2563eb; }
+
+.fact-item-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.fact-item-content {
+  flex: 1;
+}
+
+.fact-item-cat {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary-red, #c0392b);
+  margin-bottom: 6px;
+}
+
+.fact-item.cat-treatment .fact-item-cat { color: var(--accent-green, #27ae60); }
+.fact-item.cat-symptoms .fact-item-cat { color: #d97706; }
+.fact-item.cat-statistics .fact-item-cat { color: #2563eb; }
+
+.fact-item-text {
+  font-size: 0.95rem;
+  color: var(--text-dark, #1e293b);
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+} 
