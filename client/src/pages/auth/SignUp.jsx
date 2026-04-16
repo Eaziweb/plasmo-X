@@ -4,7 +4,6 @@ import { useAuth } from '../../context/AuthContext';
 import api from '../../utils/api';
 import '../../styles/auth.css';
 
-
 const NIGERIAN_STATES = [
   'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue',
   'Borno', 'Cross River', 'Delta', 'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'FCT',
@@ -16,7 +15,10 @@ const NIGERIAN_STATES = [
 export default function SignUp() {
   const { role } = useParams();
   const navigate = useNavigate();
-  const { setAuth } = useAuth();
+  
+  // FIXED: Pull 'login' from context instead of 'setAuth'
+  const { login } = useAuth(); 
+  
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
@@ -75,11 +77,10 @@ export default function SignUp() {
       });
 
       const { token, user } = response.data;
-      localStorage.setItem('token', token);
-      localStorage.setItem('userRole', user.role);
-      localStorage.setItem('userId', user.id);
       
-      setAuth({ token, userRole: user.role, userId: user.id });
+      // FIXED: Let Context handle state, localStorage, and axios headers
+      login(token, user); 
+      
       navigate(`/${user.role}/home`);
     } catch (err) {
       const errorMsg = err.response?.data?.error || err.message || 'Signup failed';

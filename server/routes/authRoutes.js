@@ -1,169 +1,103 @@
 import express from 'express';
+import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
-import {
-  hashPassword,
-  verifyPassword,
-  generateToken,
-  isValidEmail,
-  isValidPassword,
-  isValidRole,
-} from '../utils/auth.js';
-import { authenticate } from '../middleware/auth.js';
+import Shop from '../models/Shop.js';
 
 const router = express.Router();
 
-// POST /api/auth/signup
+const generateToken = (user) => {
+  return jwt.sign(
+    { id: user._id, role: user.role },
+    process.env.JWT_SECRET || 'secret',
+    { expiresIn: '30d' }
+  );
+};
+
+// SIGNUP
 router.post('/signup', async (req, res) => {
   try {
-    const { email, password, name, role, phone, location } = req.body;
-
-    // Validation
-    if (!email || !password || !name || !role) {
-      return res.status(400).json({ error: 'Missing required fields' });
-    }
-
-    if (!isValidEmail(email)) {
-      return res.status(400).json({ error: 'Invalid email format' });
-    }
-
-    if (!isValidPassword(password)) {
-      return res.status(400).json({ error: 'Password must be at least 6 characters' });
-    }
-
-    if (!isValidRole(role)) {
-      return res.status(400).json({ error: 'Invalid role' });
-    }
+    const { name, email, password, phone, location, role, pharmacyName, licenseNumber } = req.body;
 
     // Check if user exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
-      return res.status(400).json({ error: 'User already exists' });
+      return res.status(400).json({ error: 'Email already in use' });
     }
 
-    // Hash password and create user
-    const hashedPassword = hashPassword(password);
-    const userData = {
-      email,
-      password: hashedPassword,
+    // Create user
+    const user = new User({
       name,
+      email,
+      password,
+      phone,
+      location,
       role,
-      phone: phone || '',
-      location: location || '',
-    };
+    });
 
-    const user = await User.create(userData);
-    
-    // Generate token
-    const token = generateToken(user._id, user.role);
+    await user.save();
 
+    // If pharmacist/chemist, create shop
+    if (role === 'pharmacist' || role === 'chemist') {
+      const shop = new Shop({
+        ownerId: user._id,
+        name: pharmacyName || name,
+        address: location,
+        shopType: role,
+        licenseNumber: licenseNumber || '',
+      });
+      await shop.save();
+    }
+
+    const token = generateToken(user);
     res.status(201).json({
-      success: true,
       token,
       user: {
         id: user._id,
-        email: user.email,
         name: user.name,
+        email: user.email,
         role: user.role,
       },
     });
-  } catch (error) {
-    console.error('[Signup] Error:', error);
-    res.status(500).json({ error: 'Signup failed' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
-// POST /api/auth/login
+// LOGIN
 router.post('/login', async (req, res) => {
   try {
     const { email, password, role } = req.body;
 
-    // Validation
-    if (!email || !password || !role) {
-      return res.status(400).json({ error: 'Missing required fields' });
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password required' });
     }
 
-    if (!isValidRole(role)) {
-      return res.status(400).json({ error: 'Invalid role' });
-    }
-
-    // Find user (include password field for verification)
     const user = await User.findOne({ email }).select('+password');
     if (!user) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
-    // Verify password
-    if (!verifyPassword(password, user.password)) {
+    const isPasswordValid = await user.matchPassword(password);
+    if (!isPasswordValid) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
-    // Optional: Check role match if strict role login is required
-    // if (user.role !== role) {
-    //   return res.status(403).json({ error: 'Access denied for this role' });
-    // }
+    if (user.role !== role) {
+      return res.status(401).json({ error: 'Wrong role selected' });
+    }
 
-    // Generate token
-    const token = generateToken(user._id, user.role);
-
+    const token = generateToken(user);
     res.json({
-      success: true,
       token,
       user: {
         id: user._id,
-        email: user.email,
         name: user.name,
+        email: user.email,
         role: user.role,
-        phone: user.phone,
-        location: user.location,
       },
     });
-  } catch (error) {
-    console.error('[Login] Error:', error);
-    res.status(500).json({ error: 'Login failed' });
-  }
-});
-
-// GET /api/auth/profile
-router.get('/profile', authenticate, async (req, res) => {
-  try {
-    // req.user is populated by the authenticate middleware
-    res.json({
-      success: true,
-      user: req.user,
-    });
-  } catch (error) {
-    console.error('[Profile] Error:', error);
-    res.status(500).json({ error: 'Failed to fetch profile' });
-  }
-});
-
-// PUT /api/auth/profile
-router.put('/profile', authenticate, async (req, res) => {
-  try {
-    const { name, phone, location } = req.body;
-
-    const updates = {};
-    if (name) updates.name = name;
-    if (phone !== undefined) updates.phone = phone;
-    if (location !== undefined) updates.location = location;
-
-    const updatedUser = await User.findByIdAndUpdate(
-      req.user._id,
-      updates,
-      { new: true, runValidators: true }
-    );
-
-    if (!updatedUser) {
-      return res.status(404).json({ error: 'User not found' });
-    }
-
-    res.json({
-      success: true,
-      user: updatedUser,
-    });
-  } catch (error) {
-    console.error('[Profile Update] Error:', error);
-    res.status(500).json({ error: 'Failed to update profile' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../utils/api';
-import './Chemist.css';
+import '../../styles/chemist.css';
+
 
 export default function ChemistHome() {
   const navigate = useNavigate();

@@ -1,10 +1,40 @@
 import express from 'express';
 import User from '../models/User.js';
-import { authenticate, requireRole } from '../middleware/auth.js';
+import { authenticate, requireRole, verifyToken} from '../middleware/auth.js';
 
 const router = express.Router();
 
-// GET /api/users/search - Search by email (Must be ABOVE /:id)
+
+
+// Get user profile
+router.get('/profile', verifyToken, async (req, res) => {
+  try {
+    const user = await User.findById(req.userId);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    res.json(user);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Update user profile
+router.put('/profile', verifyToken, async (req, res) => {
+  try {
+    const { name, email, phone } = req.body;
+    const user = await User.findByIdAndUpdate(
+      req.userId,
+      { name, email, phone },
+      { new: true, runValidators: true }
+    );
+    res.json(user);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
 router.get('/search', authenticate, async (req, res) => {
   try {
     const { email } = req.query;

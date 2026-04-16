@@ -16,6 +16,18 @@ import UserMap from './pages/user/UserMap';
 import UserSettings from './pages/user/UserSettings';
 import UserLearn from './pages/user/UserLearn';
 
+// Pharmacist Pages
+import PharmacistHome from './pages/pharmacist/Home';
+import PharmacistInventory from './pages/pharmacist/Inventory';
+import PharmacistAnalytics from './pages/pharmacist/Analytics';
+import PharmacistSettings from './pages/pharmacist/Settings';
+
+// Chemist Pages
+import ChemistHome from './pages/chemist/Home';
+import ChemistStock from './pages/chemist/Stock';
+import ChemistAnalytics from './pages/chemist/Analytics';
+import ChemistSettings from './pages/chemist/Settings';
+
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
 
@@ -91,27 +103,49 @@ const AppContent = () => {
         </Route>
       )}
 
+      {/* PHARMACIST ROUTES */}
+      {role === 'pharmacist' && (
+        <Route path="/pharmacist/*">
+          <Route path="home" element={<PharmacistHome />} />
+          <Route path="inventory" element={<PharmacistInventory />} />
+          <Route path="analytics" element={<PharmacistAnalytics />} />
+          <Route path="settings" element={<PharmacistSettings />} />
+          <Route index element={<Navigate to="home" replace />} />
+        </Route>
+      )}
+
+      {/* CHEMIST ROUTES */}
+      {role === 'chemist' && (
+        <Route path="/chemist/*">
+          <Route path="home" element={<ChemistHome />} />
+          <Route path="stock" element={<ChemistStock />} />
+          <Route path="analytics" element={<ChemistAnalytics />} />
+          <Route path="settings" element={<ChemistSettings />} />
+          <Route index element={<Navigate to="home" replace />} />
+        </Route>
+      )}
+
       {/* ADMIN ROUTES */}
       {role === 'admin' && (
         <Route path="/admin/*" element={<AdminDashboard />} />
       )}
 
-      {/* PLACEHOLDER ROUTES */}
-      {(role === 'pharmacist' || role === 'chemist' || role === 'agent') && (
+      {/* PLACEHOLDER ROUTES (Only for roles without defined pages yet) */}
+      {role === 'agent' && (
         <Route path={`/${role}/*`} element={<PlaceholderDashboard role={role} />} />
       )}
 
-      {/* GLOBAL REDIRECT */}
+      {/* GLOBAL REDIRECT based on role */}
       <Route
         path="*"
         element={
           <Navigate
             to={
-              role === 'admin'
-                ? '/admin'
-                : role === 'user'
-                  ? '/user/home'
-                  : `/${role}`
+              role === 'admin' ? '/admin' :
+              role === 'user' ? '/user/home' :
+              role === 'pharmacist' ? '/pharmacist/home' :
+              role === 'chemist' ? '/chemist/home' :
+              `/${role}` // Catch-all for agent or incomplete roles
             }
             replace
           />

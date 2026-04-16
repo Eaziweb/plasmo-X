@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../utils/api';
-import './Chemist.css';
+import '../../styles/chemist.css';
+
 
 const DRUGS = ['Coartem', 'Artemether', 'Lonart', 'Lufarten', 'SP', 'Quinine'];
 

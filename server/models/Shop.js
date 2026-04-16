@@ -1,47 +1,93 @@
 import mongoose from 'mongoose';
 
-const shopSchema = new mongoose.Schema({
-  name: { 
-    type: String, 
-    required: [true, 'Shop name is required'],
-    trim: true 
-  },
-  address: { 
-    type: String,
-    required: [true, 'Address is required']
-  },
-  location: {
-    type: { 
-      type: String, 
-      enum: ['Point'], 
+const shopSchema = new mongoose.Schema(
+  {
+    ownerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
       required: true,
-      default: 'Point'
     },
-    coordinates: { 
-      type: [Number], 
-      required: true 
-    } // Format: [longitude, latitude]
+    name: {
+      type: String,
+      required: [true, 'Shop name is required'],
+      trim: true,
+    },
+    address: {
+      type: String,
+      required: [true, 'Address is required'],
+    },
+    location: {
+      type: {
+        type: String,
+        enum: ['Point'],
+        default: 'Point',
+      },
+      coordinates: {
+        type: [Number],
+        default: [0, 0],
+      },
+    },
+    openingHours: {
+      type: String,
+      default: '',
+    },
+    priceRange: {
+      type: String,
+      default: '',
+    },
+    rating: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 5,
+    },
+    ratingCount: {
+      type: Number,
+      default: 0,
+    },
+    shopType: {
+      type: String,
+      enum: ['pharmacist', 'chemist'],
+      required: true,
+    },
+    licenseNumber: {
+      type: String,
+      default: '',
+    },
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+    inventory: [
+      {
+        drugName: {
+          type: String,
+          required: true,
+        },
+        inStock: {
+          type: Boolean,
+          default: null,
+        },
+        lastUpdated: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
+    profileViews: {
+      type: Number,
+      default: 0,
+    },
+    weeklyViews: {
+      type: Number,
+      default: 0,
+    },
   },
-  openingHours: { type: String },
-  priceRange: { type: String }, // e.g. "₦500-₦2000"
-  rating: { 
-    type: Number, 
-    default: 0,
-    min: 0,
-    max: 5
-  },
-  
-  // Inventory tracking for Malaria treatments
-  stock: [{
-    drugName: { type: String, required: true }, // e.g. 'Coartem', 'Artemether'
-    inStock: { type: Boolean, default: true },
-    lastUpdated: { type: Date, default: Date.now }
-  }]
-}, {
-  timestamps: true
-});
+  { timestamps: true }
+);
 
-// Geospatial Index for "Near Me" queries
+// Geospatial index
 shopSchema.index({ location: '2dsphere' });
 
-export default mongoose.model('Shop', shopSchema);
+const Shop = mongoose.models.Shop || mongoose.model('Shop', shopSchema);
+export default Shop;

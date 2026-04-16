@@ -1,14 +1,17 @@
-// components/Login.jsx
-import React, { useState, useContext } from 'react';
+// pages/Login.js (Assuming path)
+import React, { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext'; // Import Context
+import { useAuth } from '../../context/AuthContext';
+import api from '../../utils/api';
 import '../../styles/auth.css';
-import api from "../../utils/api";
 
-function Login() {
+export default function Login() {
   const { role } = useParams();
   const navigate = useNavigate();
-  const { login } = useAuth(); // Use context login
+  
+  // FIXED: Destructure 'login' instead of 'setAuth'
+  const { login } = useAuth(); 
+  
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
@@ -33,21 +36,18 @@ function Login() {
     setLoading(true);
 
     try {
-      // Use API utility
       const response = await api.post('/auth/login', {
         email: formData.email,
         password: formData.password,
         role,
       });
 
-      const data = response.data;
-
-      // Use context to handle login state
-      await login(data.token, role);
-      localStorage.setItem('userId', data.user.id);
+      const { token, user } = response.data;
       
-      // Redirect
-      navigate(`/${role}/home`);
+      // FIXED: Delegate state and storage to Context
+      login(token, user); 
+      
+      navigate(`/${user.role}/home`);
     } catch (err) {
       const errorMsg = err.response?.data?.error || err.message || 'Login failed';
       setError(errorMsg);
@@ -57,12 +57,7 @@ function Login() {
   };
 
   const getRoleLabel = () => {
-    const labels = {
-      user: 'User',
-      pharmacist: 'Pharmacist',
-      chemist: 'Chemist',
-      agent: 'Agent',
-    };
+    const labels = { user: 'User', pharmacist: 'Pharmacist', chemist: 'Chemist' };
     return labels[role] || 'User';
   };
 
@@ -77,12 +72,28 @@ function Login() {
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
             <label className="form-label">Email *</label>
-            <input type="email" name="email" className="form-input" placeholder="Enter your email" value={formData.email} onChange={handleChange} required />
+            <input
+              type="email"
+              name="email"
+              className="form-input"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
           </div>
 
           <div className="form-group">
             <label className="form-label">Password *</label>
-            <input type="password" name="password" className="form-input" placeholder="Enter your password" value={formData.password} onChange={handleChange} required />
+            <input
+              type="password"
+              name="password"
+              className="form-input"
+              placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
           </div>
 
           {error && <div className="form-error">{error}</div>}
@@ -92,12 +103,10 @@ function Login() {
           </button>
 
           <div className="auth-footer">
-            <p>Don&apos;t have an account? <Link to={`/signup/${role}`} className="auth-link">Sign up</Link></p>
+            <p>Don't have an account? <Link to={`/signup/${role}`} className="auth-link">Sign up</Link></p>
           </div>
         </form>
       </div>
     </div>
   );
 }
-
-export default Login;

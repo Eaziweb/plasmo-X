@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../utils/api';
-import './Pharmacist.css';
+import '../../styles/pharmacist.css';
 
 export default function PharmacistAnalytics() {
   const navigate = useNavigate();

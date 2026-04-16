@@ -1,6 +1,6 @@
 // context/AuthContext.js
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import api from '../utils/api'; // Import the axios instance
+import api from '../utils/api'; 
 
 const AuthContext = createContext();
 
@@ -16,14 +16,13 @@ export const AuthProvider = ({ children }) => {
       const storedToken = localStorage.getItem('token');
       if (storedToken) {
         try {
-          // Verify token with backend (optional but recommended)
           api.defaults.headers.common['Authorization'] = `Bearer ${storedToken}`;
           const response = await api.get('/auth/profile');
           setUser(response.data.user);
           setIsAuthenticated(true);
         } catch (error) {
           console.error('Session expired', error);
-          logout();
+          logout(); // Clear bad token if verification fails
         }
       }
       setLoading(false);
@@ -32,24 +31,28 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
   }, []);
 
-  const login = async (token, role) => {
-    localStorage.setItem('token', token);
-    setToken(token);
-    api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  // Centralized login logic
+  const login = (newToken, userData) => {
+    // 1. Set LocalStorage
+    localStorage.setItem('token', newToken);
+    localStorage.setItem('userId', userData.id); // or userData._id depending on your DB
+    localStorage.setItem('userRole', userData.role);
+    
+    // 2. Set React State
+    setToken(newToken);
+    setUser(userData);
     setIsAuthenticated(true);
     
-    // Fetch user details immediately after login to get full data
-    try {
-        const response = await api.get('/auth/profile');
-        setUser(response.data.user);
-    } catch (err) {
-        console.error("Failed to fetch user profile", err);
-    }
+    // 3. Set Axios Header
+    api.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
   };
 
   const logout = () => {
+    // Ensure ALL auth keys are removed
     localStorage.removeItem('token');
     localStorage.removeItem('userId');
+    localStorage.removeItem('userRole'); 
+    
     setToken(null);
     setUser(null);
     setIsAuthenticated(false);
