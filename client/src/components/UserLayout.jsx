@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import '../styles/userLayout.css';
 
 // Import your logo image - adjust the path as needed
-import logoImage from '../assets/logo.png'; // Update this path to where your logo.png is located
+import logoImage from '../assets/DarkLogo.png'; // Update this path to where your logo.png is located
 
 // Icon Components
 const Icons = {
