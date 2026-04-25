@@ -1,0 +1,259 @@
+.pricing-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 40px 20px;
+}
+
+.pricing-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.back-to-home {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  padding: 10px 15px;
+  background: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.back-to-home:hover {
+  background: #f0f0f0;
+  transform: translateX(-5px);
+}
+
+.pricing-header h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  color: #333;
+  font-weight: 700;
+}
+
+.pricing-header p {
+  font-size: 18px;
+  color: #666;
+}
+
+.pricing-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.pricing-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-top: 4px solid #4CAF50;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card.selected {
+  border-width: 3px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.pricing-card.featured {
+  grid-column: 1 / -1;
+  margin: 20px auto;
+  max-width: 600px;
+  border-top: 4px solid #2196F3;
+}
+
+@media (max-width: 768px) {
+  .pricing-card.featured {
+    grid-column: 1;
+    max-width: 100%;
+  }
+}
+
+.most-popular {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #2196F3, #1976D2);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.card-header h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.best-for {
+  color: #999;
+  font-size: 14px;
+  margin: 0;
+}
+
+.price-section {
+  margin: 30px 0;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.price {
+  font-size: 42px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.period {
+  font-size: 14px;
+  color: #999;
+}
+
+.features-list {
+  margin: 30px 0;
+}
+
+.feature {
+  padding: 12px 0;
+  font-size: 15px;
+  color: #555;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.feature:last-child {
+  border-bottom: none;
+}
+
+.get-started-btn {
+  width: 100%;
+  padding: 14px;
+  margin: 20px 0 10px;
+  border: 2px solid;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.get-started-btn:hover {
+  transform: scale(1.02);
+}
+
+.get-started-btn.primary {
+  font-weight: 700;
+}
+
+.no-card-required {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}
+
+/* FAQ Section */
+.faq-section {
+  background: white;
+  border-radius: 12px;
+  padding: 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
+}
+
+.faq-section h3 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.faq-item {
+  margin-bottom: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #eee;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.faq-item h4 {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.faq-item p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.pricing-footer {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-top: 40px;
+}
+
+.pricing-footer a {
+  color: #2196F3;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pricing-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .pricing-header h1 {
+    font-size: 32px;
+  }
+
+  .pricing-card {
+    padding: 25px;
+  }
+
+  .price {
+    font-size: 32px;
+  }
+
+  .faq-section {
+    padding: 30px;
+  }
+}

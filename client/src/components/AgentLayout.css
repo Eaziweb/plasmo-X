@@ -1,0 +1,331 @@
+:root {
+  --primary-red: #c0392b;
+  --primary-dark: #a93226;
+  --accent-green: #27ae60;
+  --bg-soft: #f8fafc;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --text-muted: #94a3b8;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --border-color: #e2e8f0;
+}
+
+/* Layout Structure */
+.agent-layout-root {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: 1fr;
+  min-height: 100vh;
+  background-color: var(--bg-soft);
+}
+
+/* Sidebar Styles */
+.agent-sidebar {
+  background: white;
+  border-right: 1px solid var(--border-color);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 280px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.agent-sidebar-header {
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.agent-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-logo-icon {
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--primary-red), var(--primary-dark));
+  border-radius: 12px;
+  color: white;
+}
+
+.agent-logo-text {
+  font-weight: 800;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+/* Navigation */
+.agent-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.agent-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+
+.agent-nav-item:hover {
+  background-color: #f1f5f9;
+  color: var(--text-dark);
+}
+
+.agent-nav-item.active {
+  background: linear-gradient(135deg, rgba(192, 57, 43, 0.1), rgba(192, 57, 43, 0.05));
+  color: var(--primary-red);
+  border-color: var(--primary-red);
+  font-weight: 600;
+}
+
+.agent-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.agent-nav-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+
+.agent-nav-label {
+  font-size: 0.95rem;
+}
+
+/* Profile Card */
+.agent-sidebar-profile {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.agent-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-soft);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.agent-profile-card:hover {
+  background: #e2e8f0;
+}
+
+.agent-user-avatar {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--primary-red), var(--primary-dark));
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.agent-user-info {
+  flex: 1;
+}
+
+.agent-u-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.agent-u-role {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.agent-logout-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+
+.agent-logout-icon:hover {
+  background: var(--primary-red);
+  color: white;
+}
+
+.agent-logout-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Main Content */
+.agent-layout-content {
+  grid-column: 2;
+  padding: 40px;
+  overflow-y: auto;
+  margin-bottom: 80px;
+}
+
+.agent-content-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Mobile Bottom Nav */
+.agent-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid var(--border-color);
+  padding: 8px 0;
+  z-index: 100;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.agent-bottom-nav .agent-nav-item {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  padding: 12px 0;
+  gap: 4px;
+  border-radius: 0;
+}
+
+.agent-bottom-nav .agent-nav-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.agent-bottom-nav .agent-nav-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Scrollbar */
+.agent-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.agent-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.agent-sidebar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.agent-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .agent-layout-root {
+    grid-template-columns: 1fr;
+  }
+
+  .agent-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .agent-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .agent-layout-content {
+    grid-column: 1;
+    padding: 20px;
+    margin-bottom: 80px;
+  }
+
+  .agent-bottom-nav {
+    display: grid;
+  }
+}
+
+@media (max-width: 640px) {
+  .agent-sidebar {
+    max-width: 100%;
+  }
+
+  .agent-layout-content {
+    padding: 16px;
+  }
+
+  .agent-logo-text {
+    display: none;
+  }
+
+  .agent-nav-label {
+    display: none;
+  }
+
+  .agent-side-nav {
+    gap: 0;
+  }
+
+  .agent-bottom-nav {
+    display: grid;
+  }
+}
+  .ph-brand {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding-bottom: 20px;
+          border-bottom: 1px solid var(--border-color);
+          margin-bottom: 40px;
+        }
+        .ph-brand-dot {
+          width: 50px; height: 50px;
+          background: linear-gradient(135deg, var(--primary-red), var(--primary-dark));
+          border-radius: 12px;
+          display: flex; align-items: center; justify-content: center;
+        }
+        .ph-brand-dot svg { width: 24px; height: 24px; color: white; stroke: white; stroke-width: 2.5; fill: none; }
+        .ph-brand-text { font-family: var(--ph-serif); font-size: 1.1rem; color: var(--text-dark); font-weight: 800; letter-spacing: -.3px; }
+        .ph-brand-sub  { font-size: .7rem; color: var(--text-light); font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }

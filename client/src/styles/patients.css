@@ -1,0 +1,464 @@
+.agent-patients-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header */
+.agent-patients-header {
+  margin-bottom: 32px;
+}
+
+.agent-patients-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.agent-patients-header p {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 1.05rem;
+}
+
+/* Tabs */
+.agent-patients-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 16px;
+}
+
+.agent-tab-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 0;
+  color: #64748b;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 3px solid transparent;
+  position: relative;
+  bottom: -19px;
+  font-size: 1rem;
+}
+
+.agent-tab-btn:hover {
+  color: #1e293b;
+}
+
+.agent-tab-btn.active {
+  color: #c0392b;
+  border-bottom-color: #c0392b;
+}
+
+/* Search & Filter */
+.agent-search-filter {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.agent-search-box {
+  flex: 1;
+  min-width: 250px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-search-box svg {
+  width: 20px;
+  height: 20px;
+  color: #94a3b8;
+}
+
+.agent-search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1rem;
+  color: #1e293b;
+}
+
+.agent-search-box input::placeholder {
+  color: #cbd5e1;
+}
+
+.agent-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+
+.agent-filter-group svg {
+  width: 20px;
+  height: 20px;
+  color: #94a3b8;
+}
+
+.agent-filter-select {
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.agent-filter-select:focus {
+  outline: none;
+}
+
+/* Empty State */
+.agent-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.agent-empty-state p {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Patients Grid */
+.agent-patients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.agent-patient-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.agent-patient-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+  border-color: #c0392b;
+}
+
+.agent-patient-card.completed {
+  border-left: 4px solid #27ae60;
+}
+
+.agent-patient-card.active {
+  border-left: 4px solid #c0392b;
+}
+
+.agent-patient-card.pending {
+  border-left: 4px solid #f39c12;
+}
+
+.agent-patient-card.inactive {
+  border-left: 4px solid #95a5a6;
+}
+
+.agent-patient-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.agent-patient-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.agent-status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.agent-status-badge.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.agent-status-badge.active {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.agent-status-badge.pending {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.agent-status-badge.inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.agent-patient-details {
+  margin-bottom: 16px;
+}
+
+.agent-detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+}
+
+.agent-detail-row:last-child {
+  border-bottom: none;
+}
+
+.agent-detail-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.agent-detail-value {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.agent-patient-progress {
+  margin-bottom: 16px;
+}
+
+.agent-progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.agent-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c0392b, #fee2e2);
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.agent-patient-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.agent-btn-verify,
+.agent-btn-update {
+  flex: 1;
+  padding: 10px 16px;
+  background: #c0392b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.agent-btn-verify:hover,
+.agent-btn-update:hover {
+  background: #a93226;
+  transform: translateY(-1px);
+}
+
+.agent-btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.agent-btn-icon:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.agent-btn-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+/* Chemists List */
+.agent-chemists-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.agent-chemist-row {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+  gap: 20px;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.agent-chemist-row:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.agent-chemist-row.active {
+  border-left: 4px solid #27ae60;
+  padding-left: 16px;
+}
+
+.agent-chemist-row.needs_update {
+  border-left: 4px solid #f39c12;
+  padding-left: 16px;
+}
+
+.agent-chemist-row.inactive {
+  border-left: 4px solid #95a5a6;
+  padding-left: 16px;
+}
+
+.agent-chemist-info h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.agent-chemist-location {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.agent-chemist-status {
+  text-align: center;
+}
+
+.agent-chemist-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.agent-chemist-badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.agent-chemist-badge.needs_update {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.agent-chemist-badge.inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.agent-chemist-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agent-meta-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.agent-meta-value {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.agent-chemist-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .agent-patients-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .agent-chemist-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .agent-chemist-status,
+  .agent-chemist-meta {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .agent-search-filter {
+    flex-direction: column;
+  }
+
+  .agent-search-box,
+  .agent-filter-group {
+    width: 100%;
+  }
+
+  .agent-patients-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agent-chemist-row {
+    grid-template-columns: 1fr;
+  }
+
+  .agent-patient-actions {
+    flex-direction: column;
+  }
+
+  .agent-btn-verify,
+  .agent-btn-update,
+  .agent-btn-icon {
+    width: 100%;
+  }
+}

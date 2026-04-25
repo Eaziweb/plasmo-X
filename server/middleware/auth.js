@@ -2,7 +2,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
-// ✅ SINGLE verifyToken function (keep only this one)
+// ✅ SINGLE verifyToken function
 export const verifyToken = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
 
@@ -20,29 +20,52 @@ export const verifyToken = (req, res, next) => {
   }
 };
 
-// ✅ This is your authenticate function (renamed from verifyToken)
+// ✅ Updated authenticate with better error handling
 export const authenticate = async (req, res, next) => {
   let token;
 
+  // Check for token in headers
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
       token = req.headers.authorization.split(' ')[1];
+      
+      if (!token) {
+        return res.status(401).json({ error: 'No token provided' });
+      }
 
       const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
       
-      req.user = await User.findById(decoded.id).select('-password');
-
-      if (!req.user) {
+      const user = await User.findById(decoded.id).select('-password');
+      
+      if (!user) {
         return res.status(404).json({ error: 'User not found' });
       }
-
+      
+      // Check if user is active
+      if (user.isActive === false) {
+        return res.status(401).json({ error: 'Account is deactivated' });
+      }
+      
+      req.user = user;
+      req.userId = user._id;
+      req.userRole = user.role;
+      
       return next();
+      
     } catch (error) {
-      console.error(error);
-      return res.status(401).json({ error: 'Not authorized, token failed' });
+      console.error('Auth middleware error:', error.message);
+      
+      if (error.name === 'JsonWebTokenError') {
+        return res.status(401).json({ error: 'Invalid token' });
+      }
+      if (error.name === 'TokenExpiredError') {
+        return res.status(401).json({ error: 'Token expired' });
+      }
+      
+      return res.status(401).json({ error: 'Not authorized' });
     }
   }
-
+  
   return res.status(401).json({ error: 'Not authorized, no token' });
 };
 
@@ -64,7 +87,6 @@ export const requireRole = (role) => {
 // ✅ Check multiple roles
 export const checkRole = (...allowedRoles) => {
   return (req, res, next) => {
-    // Use either req.userRole (from verifyToken) or req.user.role (from authenticate)
     const userRole = req.userRole || req.user?.role;
     
     if (!userRole) {

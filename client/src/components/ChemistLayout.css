@@ -1,0 +1,169 @@
+.chemist-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-soft);
+  position: relative;
+}
+
+.chemist-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 80px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chemist-navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 70px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.nav-item:active {
+  transform: scale(0.95);
+}
+
+.nav-item.active {
+  color: var(--teal-primary);
+}
+
+.nav-item.logout {
+  color: var(--primary-red);
+}
+
+.nav-label {
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.nav-item svg {
+  stroke-width: 2;
+}
+
+.chemist-info-floating {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  max-width: 280px;
+}
+
+.info-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-icon {
+  font-size: 2rem;
+}
+
+.info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.info-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .chemist-layout {
+    flex-direction: row;
+  }
+
+  .chemist-content {
+    flex: 1;
+    padding-bottom: 0;
+    padding-left: 250px;
+  }
+
+  .chemist-navbar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    bottom: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 30px 0;
+    gap: 10px;
+  }
+
+  .nav-item {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0 20px;
+    margin: 0;
+  }
+
+  .nav-label {
+    font-size: 0.95rem;
+    white-space: normal;
+    margin-left: 12px;
+  }
+
+  .chemist-info-floating {
+    position: fixed;
+    top: 30px;
+    right: auto;
+    left: 20px;
+    max-width: 210px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .chemist-navbar {
+    background: var(--bg-dark, #1a1a1a);
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .chemist-info-floating {
+    background: var(--bg-dark, #1a1a1a);
+  }
+}

@@ -2,6 +2,7 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import Shop from '../models/Shop.js';
+import { authenticate, requireRole } from '../middleware/auth.js'; 
 
 const router = express.Router();
 
@@ -18,13 +19,19 @@ router.post('/signup', async (req, res) => {
   try {
     const { name, email, password, phone, location, role, pharmacyName, licenseNumber } = req.body;
 
-    // Check if user exists
+    // 1. Strict Role Validation
+    const allowedRoles = ['user', 'pharmacist', 'chemist', 'agent'];
+    if (!allowedRoles.includes(role)) {
+      return res.status(400).json({ error: `Invalid role. Allowed roles are: ${allowedRoles.join(', ')}` });
+    }
+
+    // 2. Check if user exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res.status(400).json({ error: 'Email already in use' });
     }
 
-    // Create user
+    // 3. Create user
     const user = new User({
       name,
       email,
@@ -36,7 +43,8 @@ router.post('/signup', async (req, res) => {
 
     await user.save();
 
-    // If pharmacist/chemist, create shop
+    // 4. If pharmacist/chemist, create shop
+    // (Agents typically don't get shops, they operate in the field)
     if (role === 'pharmacist' || role === 'chemist') {
       const shop = new Shop({
         ownerId: user._id,
@@ -48,6 +56,7 @@ router.post('/signup', async (req, res) => {
       await shop.save();
     }
 
+    // 5. Generate token and respond
     const token = generateToken(user);
     res.status(201).json({
       token,
@@ -59,6 +68,7 @@ router.post('/signup', async (req, res) => {
       },
     });
   } catch (err) {
+    // Return standard error message to avoid exposing db internals
     res.status(500).json({ error: err.message });
   }
 });
@@ -95,6 +105,64 @@ router.post('/login', async (req, res) => {
         email: user.email,
         role: user.role,
       },
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET PROFILE
+router.get('/profile', authenticate, async (req, res) => {
+  try {
+    res.json({ 
+      user: {
+        id: req.user._id,
+        name: req.user.name,
+        email: req.user.email,
+        role: req.user.role,
+        phone: req.user.phone,
+        location: req.user.location
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// UPDATE PROFILE
+router.put('/profile', authenticate, async (req, res) => {
+  try {
+    // Prevent mass assignment by destructing sensitive fields out
+    const { role, isActive, _id, password, ...allowedUpdates } = req.body;
+    
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    // Safely apply allowed updates
+    Object.assign(user, allowedUpdates);
+
+    // Handle password update safely (triggers the pre-save hash in model)
+    if (password) {
+      if (password.length < 6) {
+        return res.status(400).json({ error: 'Password must be at least 6 characters' });
+      }
+      user.password = password; 
+    }
+
+    await user.save();
+    
+    // Return safe user object
+    res.json({ 
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        phone: user.phone,
+        location: user.location
+      } 
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

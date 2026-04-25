@@ -15,10 +15,12 @@ const NIGERIAN_STATES = [
 export default function SignUp() {
   const { role } = useParams();
   const navigate = useNavigate();
-  
-  // FIXED: Pull 'login' from context instead of 'setAuth'
   const { login } = useAuth(); 
   
+  // Validate role from URL
+  const allowedRoles = ['user', 'pharmacist', 'chemist', 'agent'];
+  const isValidRole = allowedRoles.includes(role);
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
@@ -32,6 +34,23 @@ export default function SignUp() {
     pharmacyName: '',
   });
 
+  // Early return if URL has an invalid role
+  if (!isValidRole) {
+    return (
+      <div className="auth-container">
+        <div className="auth-wrapper">
+          <div className="auth-header">
+            <h1 className="auth-title">Invalid Link</h1>
+            <p className="auth-subtitle">The role "{role}" is not recognized.</p>
+          </div>
+          <Link to="/signup" className="form-button" style={{ textAlign: 'center', display: 'block', textDecoration: 'none' }}>
+            Go Back
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -41,6 +60,7 @@ export default function SignUp() {
     e.preventDefault();
     setError('');
 
+    // Form Validation
     if (!formData.name || !formData.email || !formData.password || !formData.phone) {
       setError('Please fill in all required fields');
       return;
@@ -53,10 +73,12 @@ export default function SignUp() {
       setError('Password must be at least 6 characters');
       return;
     }
-    if ((role === 'pharmacist' || role === 'chemist') && !formData.location) {
+    // Require location for commercial/field roles
+    if ((role === 'pharmacist' || role === 'chemist' || role === 'agent') && !formData.location) {
       setError('Location is required for this role');
       return;
     }
+    // Require pharmacy specific fields
     if (role === 'pharmacist' && !formData.pharmacyName) {
       setError('Pharmacy name is required');
       return;
@@ -78,10 +100,9 @@ export default function SignUp() {
 
       const { token, user } = response.data;
       
-      // FIXED: Let Context handle state, localStorage, and axios headers
       login(token, user); 
-      
       navigate(`/${user.role}/home`);
+      
     } catch (err) {
       const errorMsg = err.response?.data?.error || err.message || 'Signup failed';
       setError(errorMsg);
@@ -91,7 +112,12 @@ export default function SignUp() {
   };
 
   const getRoleLabel = () => {
-    const labels = { user: 'User', pharmacist: 'Pharmacist', chemist: 'Chemist' };
+    const labels = { 
+      user: 'User', 
+      pharmacist: 'Pharmacist', 
+      chemist: 'Chemist',
+      agent: 'Agent' 
+    };
     return labels[role] || 'User';
   };
 
@@ -99,7 +125,7 @@ export default function SignUp() {
     <div className="auth-container">
       <div className="auth-wrapper">
         <div className="auth-header">
-          <h1 className="auth-title">PLASMO</h1>
+          <h1 className="auth-title">PlasmoX</h1>
           <p className="auth-subtitle">Create Account as {getRoleLabel()}</p>
         </div>
 
@@ -143,6 +169,7 @@ export default function SignUp() {
             />
           </div>
 
+          {/* Conditional Pharmacy Fields */}
           {role === 'pharmacist' && (
             <>
               <div className="form-group">
@@ -172,7 +199,8 @@ export default function SignUp() {
             </>
           )}
 
-          {(role === 'pharmacist' || role === 'chemist') && (
+          {/* Location field for specific roles */}
+          {(role === 'pharmacist' || role === 'chemist' || role === 'agent') && (
             <div className="form-group">
               <label className="form-label">Location / State *</label>
               <select

@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ['user', 'pharmacist', 'chemist'],
+      enum: ['user', 'pharmacist', 'chemist', 'agent'],
       default: 'user',
       required: true,
     },
@@ -44,12 +44,18 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Hash password before saving
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next();
-  const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
-  next();
+// ✅ FIXED: Removed `next` parameter. 
+// When using `async`, Mongoose automatically handles the Promise resolution.
+userSchema.pre('save', async function () {
+  // Early return if the password hasn't been modified (e.g., during a profile update)
+  if (!this.isModified('password')) return;
+  
+  try {
+    const salt = await bcrypt.genSalt(10);
+    this.password = await bcrypt.hash(this.password, salt);
+  } catch (error) {
+    throw error; // Throwing the error lets Mongoose properly catch and handle it
+  }
 });
 
 // Compare password method

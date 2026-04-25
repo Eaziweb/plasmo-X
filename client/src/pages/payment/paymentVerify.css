@@ -1,0 +1,101 @@
+.payment-verify-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.verify-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.verify-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #ddd;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.verify-card h2 {
+  margin: 20px 0 10px;
+  color: #333;
+  font-size: 24px;
+}
+
+.verify-card p {
+  color: #666;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.success-icon {
+  font-size: 60px;
+  color: #4caf50;
+  margin-bottom: 20px;
+}
+
+.verify-card.success {
+  border-top: 4px solid #4caf50;
+}
+
+.verify-card.success h2 {
+  color: #4caf50;
+}
+
+.error-icon {
+  font-size: 60px;
+  color: #f44336;
+  margin-bottom: 20px;
+}
+
+.verify-card.error {
+  border-top: 4px solid #f44336;
+}
+
+.verify-card.error h2 {
+  color: #f44336;
+}
+
+.redirect-text {
+  color: #999;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.retry-btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.retry-btn:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}

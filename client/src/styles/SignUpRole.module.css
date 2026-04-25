@@ -1,0 +1,176 @@
+.authContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f1f5f9; /* var(--bg-body) */
+  font-family: 'Inter', sans-serif;
+  padding: 20px;
+}
+
+.authWrapper {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  min-height: 600px;
+}
+
+/* Left Section / Sidebar */
+.authHeader {
+  flex: 1;
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+}
+
+.authTitle {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 10px;
+}
+
+.authSubtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+/* Right Section / Content */
+.authContent {
+  flex: 1.5;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.formHeading {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0f172a; /* var(--text-main) */
+  margin-bottom: 8px;
+}
+
+.formSubtext {
+  color: #64748b; /* var(--text-muted) */
+  margin-bottom: 40px;
+  font-size: 0.95rem;
+}
+
+/* Grid System */
+.roleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.roleCard:hover {
+  border-color: #c0392b;
+  background-color: #fee2e2;
+  transform: translateY(-2px);
+}
+
+.roleIcon {
+  width: 48px;
+  height: 48px;
+  background: #fee2e2;
+  color: #c0392b;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+}
+
+.roleCard:hover .roleIcon {
+  background: #c0392b;
+  color: #ffffff;
+}
+
+.roleTextWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roleLabel {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+.roleDescription {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Footer */
+.authFooter {
+  margin-top: auto;
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.authFooter p {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.authLink {
+  color: #c0392b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.authLink:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .authWrapper {
+    flex-direction: column;
+    max-width: 500px;
+  }
+  
+  .authHeader {
+    padding: 40px 30px;
+    flex: none;
+  }
+
+  .authTitle {
+    font-size: 2rem;
+  }
+
+  .authContent {
+    padding: 30px;
+  }
+
+  .roleGrid {
+    grid-template-columns: 1fr;
+  }
+}

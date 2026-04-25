@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useOutletContext } from 'react-router-dom';
+import { ArrowLeft, Mic, Check, X } from 'lucide-react';
 import api from '../../utils/api';
-import '../../styles/chemist.css';
-
+import './Chemist.css';
 
 const DRUGS = ['Coartem', 'Artemether', 'Lonart', 'Lufarten', 'SP', 'Quinine'];
 
 export default function ChemistStock() {
   const navigate = useNavigate();
+  const { currentChemist } = useOutletContext() || {};
   const [selectedDrug, setSelectedDrug] = useState(null);
   const [stockInput, setStockInput] = useState('');
   const [method, setMethod] = useState('manual');
@@ -37,7 +38,9 @@ export default function ChemistStock() {
     return (
       <div className="chemist-page">
         <header className="chemist-header">
-          <button onClick={() => navigate('/chemist/home')} className="back-btn-large">←</button>
+          <button onClick={() => navigate('/chemist/home')} className="back-btn-large">
+            <ArrowLeft size={24} />
+          </button>
           <h1 className="chemist-title">Update Stock</h1>
         </header>
 
@@ -77,7 +80,9 @@ export default function ChemistStock() {
   return (
     <div className="chemist-page">
       <header className="chemist-header">
-        <button onClick={() => setSelectedDrug(null)} className="back-btn-large">←</button>
+        <button onClick={() => setSelectedDrug(null)} className="back-btn-large">
+          <ArrowLeft size={24} />
+        </button>
         <h1 className="chemist-title">{selectedDrug}</h1>
       </header>
 
@@ -91,7 +96,7 @@ export default function ChemistStock() {
                 onClick={() => handleQuickCount(selectedDrug, true)}
                 className="big-btn-answer yes"
               >
-                <span className="answer-icon">✓</span>
+                <Check size={32} />
                 <span className="answer-text">Yes, I Have It</span>
               </button>
 
@@ -99,7 +104,7 @@ export default function ChemistStock() {
                 onClick={() => handleQuickCount(selectedDrug, false)}
                 className="big-btn-answer no"
               >
-                <span className="answer-icon">✕</span>
+                <X size={32} />
                 <span className="answer-text">No, Out of Stock</span>
               </button>
             </div>
@@ -113,19 +118,21 @@ export default function ChemistStock() {
               onClick={handleVoiceInput}
               className="voice-btn"
             >
-              🎤 Tap to Speak
+              <Mic size={48} />
             </button>
             <div className="fallback-buttons">
               <button 
                 onClick={() => handleQuickCount(selectedDrug, true)}
                 className="fallback-btn yes"
               >
+                <Check size={24} />
                 Yes
               </button>
               <button 
                 onClick={() => handleQuickCount(selectedDrug, false)}
                 className="fallback-btn no"
               >
+                <X size={24} />
                 No
               </button>
             </div>

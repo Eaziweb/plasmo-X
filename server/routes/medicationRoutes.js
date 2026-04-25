@@ -10,6 +10,8 @@ const sendSMS = async (phone, message) => {
   console.log(`[SMS Mock] Sending to ${phone}: ${message}`);
 };
 
+// ✅ Apply authentication to all routes EXCEPT public ones
+// Move this AFTER defining any public routes
 router.use(authenticate);
 
 // GET: My medications
@@ -57,18 +59,16 @@ router.post('/', async (req, res) => {
   }
 });
 
-// POST: Verify Dose (With Photo) - FIXED
+// POST: Verify Dose (With Photo)
 router.post('/:id/verify-dose', upload.single('photo'), async (req, res) => {
   try {
     const { doseIndex } = req.body;
     
-    // ✅ FIX: Find medication first
     const med = await Medication.findOne({ _id: req.params.id, userId: req.user._id });
     
     if (!med) return res.status(404).json({ error: 'Medication not found' });
     if (!med.doses || med.doses.length === 0) return res.status(400).json({ error: 'No doses found' });
 
-    // ✅ FIX: Update Dose correctly (Immutable update for Mongoose Subdocuments)
     const index = parseInt(doseIndex);
     const currentDose = med.doses[index];
     
@@ -76,7 +76,7 @@ router.post('/:id/verify-dose', upload.single('photo'), async (req, res) => {
 
     // Create new dose object with updates
     const updatedDose = {
-      ...currentDose,
+      ...currentDose.toObject(),
       taken: true,
       takenAt: new Date()
     };
@@ -84,23 +84,18 @@ router.post('/:id/verify-dose', upload.single('photo'), async (req, res) => {
     // Save Photo URL
     if (req.file) {
       updatedDose.photoUrl = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
-      updatedDose.verified = true; 
-    } else {
-      // If no photo uploaded, ensure verified state is handled (optional, but good practice)
-      // If you want to enforce photos, return error here:
-      // return res.status(400).json({ error: 'Photo is required' });
+      updatedDose.verified = true;
     }
 
-    // ✅ CRITICAL FIX: Update array using .set() to trigger Mongoose change tracking
-    med.doses.set(index, updatedDose);
-    
+    // Update the dose
+    med.doses[index] = updatedDose;
     await med.save();
 
     // Trigger Accountability Notification
     if (req.user.accountabilityPartner?.phone) {
       sendSMS(
         req.user.accountabilityPartner.phone, 
-        `Update: ${req.user.name} just took dose #${parseInt(doseIndex) + 1} of ${med.name}.`
+        `Update: ${req.user.name} just took dose #${index + 1} of ${med.name}.`
       );
     }
 
@@ -111,16 +106,13 @@ router.post('/:id/verify-dose', upload.single('photo'), async (req, res) => {
   }
 });
 
-// PUT: Claim Reward - FIXED
+// PUT: Claim Reward
 router.put('/:id/claim-reward', async (req, res) => {
   try {
     const med = await Medication.findOne({ _id: req.params.id, userId: req.user._id });
     
     if (!med) return res.status(404).json({ error: 'Not found' });
     
-    // ✅ FIX: Explicit checks to ensure correct logic
-    // The Mongoose pre-save hook sets status to 'completed' if completion is 100%
-    // We check the status here explicitly.
     if (med.status !== 'completed') return res.status(400).json({ error: 'Treatment not completed' });
     if (med.rewardClaimed) return res.status(400).json({ error: 'Reward already claimed' });
 

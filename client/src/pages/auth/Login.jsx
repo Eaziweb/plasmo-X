@@ -65,7 +65,7 @@ export default function Login() {
     <div className="auth-container">
       <div className="auth-wrapper">
         <div className="auth-header">
-          <h1 className="auth-title">PLASMO</h1>
+          <h1 className="auth-title">PlasmoX</h1>
           <p className="auth-subtitle">Login as {getRoleLabel()}</p>
         </div>
 

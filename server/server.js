@@ -20,7 +20,7 @@ import userRoutes from './routes/userRoutes.js';
 import medicationRoutes from './routes/medicationRoutes.js';
 import shopRoutes from './routes/shopRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
-
+import paymentsRoutes from './routes/paymentsRoutes.js'
 const app = express();
 
 // Middleware
@@ -44,6 +44,8 @@ app.use('/api/user', userRoutes);
 app.use('/api/medications', medicationRoutes);
 app.use('/api/shops', shopRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/payments', paymentsRoutes);
+
 
 // Global Error Handler
 app.use((err, req, res, next) => {

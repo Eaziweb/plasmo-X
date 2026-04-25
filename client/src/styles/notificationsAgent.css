@@ -1,0 +1,319 @@
+.agent-notifications-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Header */
+.agent-notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.agent-notif-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-notif-title h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.agent-notif-badge {
+  background: #c0392b;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.agent-mark-all-btn {
+  background: transparent;
+  border: none;
+  color: #c0392b;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.agent-mark-all-btn:hover {
+  text-decoration: underline;
+}
+
+/* Filters */
+.agent-notif-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 16px;
+}
+
+.agent-filter-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 0;
+  color: #64748b;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 3px solid transparent;
+  position: relative;
+  bottom: -19px;
+}
+
+.agent-filter-btn:hover {
+  color: #1e293b;
+}
+
+.agent-filter-btn.active {
+  color: #c0392b;
+  border-bottom-color: #c0392b;
+}
+
+/* Notifications List */
+.agent-notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.agent-notif-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.agent-notif-empty p {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.agent-notif-empty span {
+  display: block;
+  margin-top: 8px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+/* Notification Item */
+.agent-notif-item {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.agent-notif-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.agent-notif-item.unread {
+  background: #f8fafc;
+  border-color: #c0392b;
+  border-left: 4px solid #c0392b;
+  padding-left: 16px;
+}
+
+.agent-notif-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.agent-notif-item.complaint .agent-notif-icon {
+  background: #fee2e2;
+  color: #c0392b;
+}
+
+.agent-notif-item.chemist .agent-notif-icon {
+  background: #dbeafe;
+  color: #3498db;
+}
+
+.agent-notif-item.success .agent-notif-icon {
+  background: #dcfce7;
+  color: #27ae60;
+}
+
+.agent-notif-item.reward .agent-notif-icon {
+  background: #fef08a;
+  color: #ca8a04;
+}
+
+.agent-notif-item.alert .agent-notif-icon {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+.agent-notif-item.default .agent-notif-icon {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.agent-notif-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+/* Content */
+.agent-notif-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.agent-notif-item-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.agent-notif-item-message {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.agent-notif-item-time {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* Actions */
+.agent-notif-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.agent-notif-action-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 36px;
+}
+
+.agent-notif-action-btn.view {
+  background: #c0392b;
+  color: white;
+  padding: 8px 16px;
+  min-width: unset;
+}
+
+.agent-notif-action-btn.view:hover {
+  background: #a93226;
+  transform: scale(1.05);
+}
+
+.agent-notif-action-btn.read {
+  background: #dcfce7;
+  color: #27ae60;
+  font-size: 1rem;
+}
+
+.agent-notif-action-btn.read:hover {
+  background: #bbf7d0;
+}
+
+.agent-notif-action-btn.dismiss {
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 0;
+}
+
+.agent-notif-action-btn.dismiss:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.agent-notif-action-btn.dismiss svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .agent-notif-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .agent-notif-item {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .agent-notif-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .agent-notif-action-btn.view {
+    flex: 1;
+  }
+
+  .agent-notif-filters {
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .agent-filter-btn {
+    white-space: nowrap;
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    background: #f1f5f9;
+    bottom: 0;
+    border-bottom: none;
+  }
+
+  .agent-filter-btn.active {
+    background: #c0392b;
+    color: white;
+    border-color: transparent;
+  }
+}

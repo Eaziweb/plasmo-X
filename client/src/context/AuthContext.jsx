@@ -1,5 +1,4 @@
-// context/AuthContext.js
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import api from '../utils/api'; 
 
 const AuthContext = createContext();
@@ -10,7 +9,30 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // Check for existing token on load
+  // Wrap logout in useCallback so it's safe to use inside useEffect
+  const logout = useCallback(() => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('userRole'); 
+    
+    setToken(null);
+    setUser(null);
+    setIsAuthenticated(false);
+    delete api.defaults.headers.common['Authorization'];
+  }, []);
+
+  const login = useCallback((newToken, userData) => {
+    localStorage.setItem('token', newToken);
+    localStorage.setItem('userId', userData.id);
+    localStorage.setItem('userRole', userData.role);
+    
+    setToken(newToken);
+    setUser(userData);
+    setIsAuthenticated(true);
+    
+    api.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
+  }, []);
+
   useEffect(() => {
     const checkAuth = async () => {
       const storedToken = localStorage.getItem('token');
@@ -22,42 +44,14 @@ export const AuthProvider = ({ children }) => {
           setIsAuthenticated(true);
         } catch (error) {
           console.error('Session expired', error);
-          logout(); // Clear bad token if verification fails
+          logout(); 
         }
       }
-      setLoading(false);
+      setLoading(false); // Make sure this runs regardless of try/catch outcome
     };
 
     checkAuth();
-  }, []);
-
-  // Centralized login logic
-  const login = (newToken, userData) => {
-    // 1. Set LocalStorage
-    localStorage.setItem('token', newToken);
-    localStorage.setItem('userId', userData.id); // or userData._id depending on your DB
-    localStorage.setItem('userRole', userData.role);
-    
-    // 2. Set React State
-    setToken(newToken);
-    setUser(userData);
-    setIsAuthenticated(true);
-    
-    // 3. Set Axios Header
-    api.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
-  };
-
-  const logout = () => {
-    // Ensure ALL auth keys are removed
-    localStorage.removeItem('token');
-    localStorage.removeItem('userId');
-    localStorage.removeItem('userRole'); 
-    
-    setToken(null);
-    setUser(null);
-    setIsAuthenticated(false);
-    delete api.defaults.headers.common['Authorization'];
-  };
+  }, [logout]); // logout is now a safe dependency
 
   return (
     <AuthContext.Provider value={{ user, token, isAuthenticated, loading, login, logout }}>

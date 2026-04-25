@@ -1,7 +1,10 @@
-const express = require('express');
+import express from 'express';
+import axios from 'axios';
+// Note: You must include the .js extension for local files in ES Modules.
+// Adjust this import based on exactly what you exported from your auth file.
+import { authenticate } from '../middleware/auth.js'; 
+
 const router = express.Router();
-const axios = require('axios');
-const auth = require('../middleware/auth');
 
 // Flutterwave API Key
 const FLUTTERWAVE_SECRET_KEY = process.env.FLUTTERWAVE_SECRET_KEY || 'FLWSECK_TEST-DUMMY-KEY';
@@ -11,10 +14,10 @@ const FLUTTERWAVE_API_URL = 'https://api.flutterwave.com/v3';
 const subscriptions = new Map();
 
 // Initiate Flutterwave payment
-router.post('/flutterwave', auth, async (req, res) => {
+router.post('/flutterwave', authenticate, async (req, res) => {
   try {
     const { amount, email, phone, fullName, planName, userRole, currency } = req.body;
-    const userId = req.user.id;
+    const userId = req.user.id || req.user._id;
 
     // Validate input
     if (!amount || !email || !phone || !fullName) {
@@ -47,7 +50,7 @@ router.post('/flutterwave', auth, async (req, res) => {
           description: `${planName} - ${amount} ${currency || 'NGN'}/month`,
           logo: 'https://your-app-logo.com/logo.png'
         },
-        redirect_url: `${process.env.CLIENT_URL || 'http://localhost:3000'}/payment-verify?reference=${paymentRef}`
+        redirect_url: `${process.env.CLIENT_URL || 'http://localhost:5173'}/payment-verify?reference=${paymentRef}`
       },
       {
         headers: {
@@ -81,19 +84,20 @@ router.post('/flutterwave', auth, async (req, res) => {
 });
 
 // Verify payment
-router.post('/verify', auth, async (req, res) => {
+router.post('/verify', authenticate, async (req, res) => {
   try {
-    const { reference } = req.body;
-    const userId = req.user.id;
+    // Expected to receive transactionId from the frontend after Flutterwave redirects
+    const { transactionId } = req.body; 
+    const userId = req.user.id || req.user._id;
     const userRole = req.user.role;
 
-    if (!reference) {
-      return res.status(400).json({ message: 'Payment reference is required' });
+    if (!transactionId) {
+      return res.status(400).json({ message: 'Transaction ID is required' });
     }
 
     // Verify payment with Flutterwave
     const response = await axios.get(
-      `${FLUTTERWAVE_API_URL}/transactions/${reference}/verify`,
+      `${FLUTTERWAVE_API_URL}/transactions/${transactionId}/verify`,
       {
         headers: {
           Authorization: `Bearer ${FLUTTERWAVE_SECRET_KEY}`
@@ -113,7 +117,7 @@ router.post('/verify', auth, async (req, res) => {
         currency: paymentData.currency,
         status: 'active',
         transactionId: paymentData.id,
-        reference: reference,
+        reference: paymentData.tx_ref,
         paymentDate: new Date(),
         nextBillingDate: getNextBillingDate(),
         planName: paymentData.meta?.planName || 'Premium Plan'
@@ -140,9 +144,9 @@ router.post('/verify', auth, async (req, res) => {
 });
 
 // Get subscription status
-router.get('/subscription-status', auth, (req, res) => {
+router.get('/subscription-status', authenticate, (req, res) => {
   try {
-    const userId = req.user.id;
+    const userId = req.user.id || req.user._id;
     const subscriptionKey = `sub_${userId}`;
     const subscription = subscriptions.get(subscriptionKey);
 
@@ -156,7 +160,6 @@ router.get('/subscription-status', auth, (req, res) => {
         transactionId: subscription.transactionId
       });
     } else {
-      // No subscription found - return demo data for testing
       res.json({
         isActive: false,
         planName: null,
@@ -175,9 +178,9 @@ router.get('/subscription-status', auth, (req, res) => {
 });
 
 // Cancel subscription
-router.post('/cancel', auth, (req, res) => {
+router.post('/cancel', authenticate, (req, res) => {
   try {
-    const userId = req.user.id;
+    const userId = req.user.id || req.user._id;
     const subscriptionKey = `sub_${userId}`;
     const subscription = subscriptions.get(subscriptionKey);
 
@@ -205,4 +208,5 @@ function getNextBillingDate() {
   return date;
 }
 
-module.exports = router;
+// Replaced module.exports with export default
+export default router;
